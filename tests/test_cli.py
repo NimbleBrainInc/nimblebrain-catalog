@@ -31,7 +31,7 @@ def test_write_then_read_round_trips_api_and_site(tmp_path: Path) -> None:
     write(OBJECTS, tmp_path)
     built = read(tmp_path)
 
-    assert set(built) == {*OBJECTS, "index.html", "errors/404.json"}
+    assert set(built) == {*OBJECTS, "index.html", "errors/404.json", "robots.txt"}
     assert built["v0.1/servers"][1] == "application/json"
     assert built["index.html"][1] == "text/html; charset=utf-8"
     assert built["errors/404.json"][1] == "application/problem+json"
@@ -86,7 +86,7 @@ def test_publish_uploads_with_content_types_and_invalidates_everything(
     publish(tmp_path, "bucket", "DIST")
 
     puts = clients["s3"].puts
-    assert set(puts) == {*OBJECTS, *FILES, "index.html", "errors/404.json"}
+    assert set(puts) == {*OBJECTS, *FILES, "index.html", "errors/404.json", "robots.txt"}
     assert puts["v0.1/servers"]["ContentType"] == "application/json"
     assert puts["index.html"]["ContentType"] == "text/html; charset=utf-8"
     assert puts["errors/404.json"]["ContentType"] == "application/problem+json"

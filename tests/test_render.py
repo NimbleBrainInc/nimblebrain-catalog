@@ -88,6 +88,13 @@ def test_site_has_page_and_404() -> None:
     assert json.loads(files["errors/404.json"]) == NOT_FOUND
 
 
+def test_robots_refuses_bytespider_and_allows_everyone_else() -> None:
+    robots = site(listing())["robots.txt"]
+    groups = [g.splitlines() for g in robots.strip().split("\n\n")]
+    assert ["User-agent: Bytespider", "Disallow: /"] in groups
+    assert ["User-agent: *", "Allow: /"] in groups
+
+
 def test_card_links_the_plugin_that_installs_the_server() -> None:
     page = render_index(listing(entry("ai.example/a")), {"ai.example/a": "example"})
     assert 'href="/plugins/example.zip"' in page
