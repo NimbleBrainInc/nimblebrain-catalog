@@ -23,12 +23,24 @@ CONNECTOR_META_KEY = "ai.nimblebrain/connector"
 
 INDEX_KEY = "index.html"
 NOT_FOUND_KEY = "errors/404.json"
+ROBOTS_KEY = "robots.txt"
 
 # Content type of each site file, by key. API objects are all application/json.
 SITE_CONTENT_TYPES = {
     INDEX_KEY: "text/html; charset=utf-8",
     NOT_FOUND_KEY: "application/problem+json",
+    ROBOTS_KEY: "text/plain; charset=utf-8",
 }
+
+# Crawlers that walk every server record to train models are refused; search engines
+# and AI assistants that send people here are not. Registry clients never read
+# robots.txt, so this governs crawlers only.
+ROBOTS = """User-agent: Bytespider
+Disallow: /
+
+User-agent: *
+Allow: /
+"""
 
 # The official registry's 404 body, so a client handles both registries alike.
 NOT_FOUND = {"title": "Not Found", "status": 404, "detail": "Not found"}
@@ -289,8 +301,9 @@ def render_index(listing: Mapping[str, Any], plugins: Mapping[str, str] | None =
 
 
 def site(listing: Mapping[str, Any], plugins: Mapping[str, str] | None = None) -> dict[str, str]:
-    """The page and the 404 body, keyed by path, as text."""
+    """The page, the 404 body, and robots.txt, keyed by path, as text."""
     return {
         INDEX_KEY: render_index(listing, plugins),
         NOT_FOUND_KEY: json.dumps(NOT_FOUND) + "\n",
+        ROBOTS_KEY: ROBOTS,
     }
