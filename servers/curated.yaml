@@ -1202,3 +1202,25 @@ servers:
         auth: dcr
         category: "Developer tools"
         tags: [hosting, deploy, cloud]
+
+  - name: com.teamtailor/mcp
+    title: "Teamtailor"
+    description: "Jobs, candidates, applications, and interviews (read-only, admin-enabled add-on)"
+    version: "1.0.0"
+    websiteUrl: https://support.teamtailor.com/en/articles/15842409-connect-an-ai-assistant-to-teamtailor-using-mcp
+    icons:
+      - src: https://static.nimblebrain.ai/logos/teamtailor/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://mcp.teamtailor.com/mcp
+    _meta:
+      ai.nimblebrain/connector:
+        auth: dcr
+        # Teamtailor grades tools by scope: write creates and changes candidates,
+        # jobs, and applications, and delete removes records. Neither is requested,
+        # so a connection can only read. offline_access issues a refresh token.
+        # A Company Admin must turn on Teamtailor's MCP add-on first.
+        requiredScopes: [read, offline_access]
+        category: "Projects & tasks"
+        tags: [ats, recruiting, hiring, hr]

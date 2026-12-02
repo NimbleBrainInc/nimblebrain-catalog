@@ -163,6 +163,8 @@
   server: com.supabase/mcp
 - name: supermetrics
   server: com.supermetrics/supermetrics
+- name: teamtailor
+  server: com.teamtailor/mcp
 - name: todoist
   server: net.todoist/mcp
 - name: webflow
