@@ -1,0 +1,8 @@
+# Conversation starters for the teamtailor plugin: what a host offers a person who has it
+# and does not know what to ask. A title is what they read; the text is sent.
+- title: Which jobs are open?
+  text: List our open jobs in Teamtailor, with their department, location, and how many candidates are in each stage.
+- title: Who's waiting on us?
+  text: Ask me which Teamtailor job, then list its candidates who have been in the same stage the longest, with the stage and how long.
+- title: Look up a candidate
+  text: Ask me which candidate, then show their Teamtailor profile, applications, current stages, and recent activity.
