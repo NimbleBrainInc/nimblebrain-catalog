@@ -1,0 +1,10 @@
+# Conversation starters for the calcom plugin: what a host offers a person who has it
+# and does not know what to ask. A title is what they read; the text is sent.
+- title: What's booked?
+  text: List my Cal.com bookings for the next seven days, with who booked each one and which event type it is.
+- title: Find open times
+  text: Show the open times for one of my Cal.com event types this week. Ask me which event type first.
+- title: Review my event types
+  text: List my Cal.com event types with each one's length and booking link.
+- title: Cancel a booking
+  text: Help me cancel a Cal.com booking. Show my upcoming bookings, ask me which one and why, then cancel it once I approve.

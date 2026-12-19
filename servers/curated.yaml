@@ -1153,6 +1153,22 @@ servers:
         category: "Sales & support"
         tags: [booking, calendar]
 
+  - name: com.cal/mcp
+    title: "Cal.com"
+    description: "Event types, availability, bookings, and scheduling links"
+    version: "1.0.0"
+    icons:
+      - src: https://static.nimblebrain.ai/logos/calcom/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://mcp.cal.com/mcp
+    _meta:
+      ai.nimblebrain/connector:
+        auth: dcr
+        category: "Communication & meetings"
+        tags: [booking, calendar]
+
   - name: com.calendly/mcp
     title: "Calendly"
     description: "Event types, availability, scheduled meetings, invitees, and scheduling links"

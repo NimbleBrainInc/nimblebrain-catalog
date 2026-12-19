@@ -35,6 +35,8 @@
   server: com.bitly/mcp
 - name: box
   server: com.box/files
+- name: calcom
+  server: com.cal/mcp
 - name: calendly
   server: com.calendly/mcp
 - name: chilipiper
