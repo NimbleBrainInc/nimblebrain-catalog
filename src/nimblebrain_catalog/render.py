@@ -18,19 +18,50 @@ from html import escape
 from typing import Any
 
 from nimblebrain_catalog.build import API_PREFIX, OFFICIAL_META_KEY
+from nimblebrain_catalog.plugins import SITE_URL
 
 CONNECTOR_META_KEY = "ai.nimblebrain/connector"
 
 INDEX_KEY = "index.html"
 NOT_FOUND_KEY = "errors/404.json"
 ROBOTS_KEY = "robots.txt"
+PROBE_CLIENT_KEY = "oauth/probe-client.json"
+PROBE_CALLBACK_KEY = "oauth/probe-callback"
 
 # Content type of each site file, by key. API objects are all application/json.
 SITE_CONTENT_TYPES = {
     INDEX_KEY: "text/html; charset=utf-8",
     NOT_FOUND_KEY: "application/problem+json",
     ROBOTS_KEY: "text/plain; charset=utf-8",
+    PROBE_CALLBACK_KEY: "text/html; charset=utf-8",
 }
+
+# The sign-in check's own OAuth identity (.github/workflows/dcr-check.yml). The check
+# asks each vendor whether a sign-in would start, and a vendor judges that against a
+# real redirect URI and, where it takes a Client ID Metadata Document, fetches a real
+# document. These are the catalog's, so the check borrows no deployment's. The
+# document's `client_id` is its own URL, as the OAuth draft requires. The check stops
+# at the vendor's sign-in page, so nothing is ever sent to the callback; its page is
+# for a person who follows a check's link by hand.
+PROBE_CLIENT = {
+    "client_id": f"{SITE_URL}/{PROBE_CLIENT_KEY}",
+    "client_name": "NimbleBrain catalog sign-in check",
+    "client_uri": SITE_URL,
+    "redirect_uris": [f"{SITE_URL}/{PROBE_CALLBACK_KEY}"],
+    "grant_types": ["authorization_code", "refresh_token"],
+    "response_types": ["code"],
+    "token_endpoint_auth_method": "none",
+}
+PROBE_CALLBACK = """<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>NimbleBrain catalog sign-in check</title>
+<p>This address is the redirect URI of the NimbleBrain catalog's automated sign-in
+check. Nothing is connected here and nothing sent to it is read or stored. To connect
+a service, install it from your NimbleBrain workspace.</p>
+</html>
+"""
 
 # Crawlers that walk every server record to train models are refused; search engines
 # and AI assistants that send people here are not. Registry clients never read
@@ -301,9 +332,11 @@ def render_index(listing: Mapping[str, Any], plugins: Mapping[str, str] | None =
 
 
 def site(listing: Mapping[str, Any], plugins: Mapping[str, str] | None = None) -> dict[str, str]:
-    """The page, the 404 body, and robots.txt, keyed by path, as text."""
+    """The page, the 404 body, robots.txt and the sign-in check's files, by path, as text."""
     return {
         INDEX_KEY: render_index(listing, plugins),
         NOT_FOUND_KEY: json.dumps(NOT_FOUND) + "\n",
         ROBOTS_KEY: ROBOTS,
+        PROBE_CLIENT_KEY: json.dumps(PROBE_CLIENT, indent=2) + "\n",
+        PROBE_CALLBACK_KEY: PROBE_CALLBACK,
     }

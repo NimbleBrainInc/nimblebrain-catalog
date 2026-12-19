@@ -162,7 +162,14 @@ To list a server, or to decide whether one belongs here: `docs/publishing.md`.
 - **A failed build publishes nothing**, so the catalog keeps serving the last good copy
   when upstream is down or a member is missing. `publish` deletes keys under `v0.1/`
   and `plugins/` the build no longer produces, except a zip under its digest.
-- **Every site file's content type comes from its key**: the page, the 404 body, and
+- **The sign-in check has its own OAuth identity, served here.**
+  `oauth/probe-client.json` is a Client ID Metadata Document whose one redirect URI is
+  `oauth/probe-callback`, a page that reads nothing. A vendor judges a sign-in against
+  a real redirect URI and fetches a real document, and a tenant signs in from its own
+  host, so the check uses the catalog's and no deployment's. The check stops at the
+  vendor's sign-in page, so the callback never receives a code.
+- **Every site file's content type comes from its key**: the page, the 404 body, the
+  sign-in check's callback page, and
   the AI Catalog (`application/ai-catalog+json`) by name, `.json` as
   `application/json`, `.yaml` as `application/yaml`, `.zip` (a plugin bundle) as
   `application/agent-plugins+zip`, the type its AI Catalog entry declares. Hosts

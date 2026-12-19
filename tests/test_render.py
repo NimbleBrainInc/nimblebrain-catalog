@@ -88,6 +88,16 @@ def test_site_has_page_and_404() -> None:
     assert json.loads(files["errors/404.json"]) == NOT_FOUND
 
 
+def test_sign_in_check_identity_is_a_client_metadata_document() -> None:
+    files = site(listing())
+    document = json.loads(files["oauth/probe-client.json"])
+    # A document's client_id is its own URL, and the callback it lists is served.
+    assert document["client_id"] == "https://catalog.nimblebrain.ai/oauth/probe-client.json"
+    assert document["redirect_uris"] == ["https://catalog.nimblebrain.ai/oauth/probe-callback"]
+    assert document["token_endpoint_auth_method"] == "none"
+    assert "automated sign-in" in files["oauth/probe-callback"]
+
+
 def test_robots_refuses_bytespider_and_allows_everyone_else() -> None:
     robots = site(listing())["robots.txt"]
     groups = [g.splitlines() for g in robots.strip().split("\n\n")]
