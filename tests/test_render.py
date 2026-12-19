@@ -90,12 +90,27 @@ def test_site_has_page_and_404() -> None:
 
 def test_sign_in_check_identity_is_a_client_metadata_document() -> None:
     files = site(listing())
-    document = json.loads(files["oauth/probe-client.json"])
+    document = json.loads(files["nimblebrain/sign-in-check/client.json"])
     # A document's client_id is its own URL, and the callback it lists is served.
-    assert document["client_id"] == "https://catalog.nimblebrain.ai/oauth/probe-client.json"
-    assert document["redirect_uris"] == ["https://catalog.nimblebrain.ai/oauth/probe-callback"]
+    assert (
+        document["client_id"]
+        == "https://catalog.nimblebrain.ai/nimblebrain/sign-in-check/client.json"
+    )
+    assert document["redirect_uris"] == [
+        "https://catalog.nimblebrain.ai/nimblebrain/sign-in-check/callback"
+    ]
     assert document["token_endpoint_auth_method"] == "none"
-    assert "automated sign-in" in files["oauth/probe-callback"]
+    assert "automated sign-in" in files["nimblebrain/sign-in-check/callback"]
+
+
+def test_every_fixed_site_file_is_at_a_key_the_deploy_role_may_write() -> None:
+    # The role that publishes may put these exact keys and anything under these
+    # prefixes, and nothing else; a file elsewhere fails the deploy at its upload,
+    # after the API objects are already live.
+    exact = {"index.html", "robots.txt", "marketplace.json"}
+    prefixes = ("errors/", "nimblebrain/", ".well-known/")
+    for key in site(listing()):
+        assert key in exact or key.startswith(prefixes), key
 
 
 def test_robots_refuses_bytespider_and_allows_everyone_else() -> None:
