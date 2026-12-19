@@ -8,7 +8,15 @@ name: DCR check
 # fails, so it runs weekly as well as on every change to servers/.
 #
 # The redirect URI is the `DCR_REDIRECT_URI` secret, not written here: this repo's
-# Actions logs are public, and a secret is masked in them. A failed scheduled run
+# Actions logs are public, and a secret is masked in them.
+#
+# A vendor that takes a client metadata document is probed with one in place of a
+# registration, as sign-in does: the `DCR_CLIENT_METADATA_URL` secret, the URL of
+# the live document the deployment behind `DCR_REDIRECT_URI` serves
+# (`<its origin>/v1/mcp-auth/client-metadata.json`). The vendor fetches the document
+# and checks the redirect URI against it, so the two secrets name one deployment.
+# With the secret unset every entry registers, and an entry whose vendor has closed
+# registration fails. A failed scheduled run
 # notifies through GitHub's own Actions notification. With the
 # `CATALOG_SLACK_WEBHOOK_URL` secret set, it also posts to that Slack webhook.
 on:
@@ -54,12 +62,13 @@ jobs:
       - name: probe every DCR entry
         env:
           REDIRECT_URI: ${{ secrets.DCR_REDIRECT_URI }}
+          CLIENT_METADATA_URL: ${{ secrets.DCR_CLIENT_METADATA_URL }}
         run: |
           if [ -z "$REDIRECT_URI" ]; then
             echo "::error::the DCR_REDIRECT_URI secret is not set"
             exit 1
           fi
-          bun run scripts/check-catalog-dcr.ts "$GITHUB_WORKSPACE/catalog/servers" "$REDIRECT_URI"
+          bun run scripts/check-catalog-dcr.ts "$GITHUB_WORKSPACE/catalog/servers" "$REDIRECT_URI" ${CLIENT_METADATA_URL:+"$CLIENT_METADATA_URL"}
         working-directory: runtime
 
   alert:
