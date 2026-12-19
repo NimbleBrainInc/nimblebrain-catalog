@@ -30,8 +30,8 @@ SITE = {
     "index.html",
     "errors/404.json",
     "robots.txt",
-    "oauth/probe-client.json",
-    "oauth/probe-callback",
+    "nimblebrain/sign-in-check/client.json",
+    "nimblebrain/sign-in-check/callback",
 }
 
 
@@ -43,8 +43,8 @@ def test_write_then_read_round_trips_api_and_site(tmp_path: Path) -> None:
     assert built["v0.1/servers"][1] == "application/json"
     assert built["index.html"][1] == "text/html; charset=utf-8"
     assert built["errors/404.json"][1] == "application/problem+json"
-    assert built["oauth/probe-client.json"][1] == "application/json"
-    assert built["oauth/probe-callback"][1] == "text/html; charset=utf-8"
+    assert built["nimblebrain/sign-in-check/client.json"][1] == "application/json"
+    assert built["nimblebrain/sign-in-check/callback"][1] == "text/html; charset=utf-8"
 
 
 class FakeClient:

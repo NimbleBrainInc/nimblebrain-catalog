@@ -8,8 +8,8 @@ name: DCR check
 # fails, so it runs weekly as well as on every change to servers/.
 #
 # The check signs in as itself: its redirect URI and its Client ID Metadata Document
-# are the two files the catalog site serves under oauth/ (AGENTS.md, "The sign-in
-# check has its own OAuth identity"). A vendor that takes a document is probed with
+# are the two files the catalog site serves under nimblebrain/sign-in-check/
+# (AGENTS.md, "The sign-in check has its own OAuth identity"). A vendor that takes a document is probed with
 # it in place of a registration, as sign-in does; it fetches the document and checks
 # the redirect URI against it. Every other vendor registers with that redirect URI.
 #
@@ -58,8 +58,8 @@ jobs:
       - name: probe every DCR entry
         run: >
           bun run scripts/check-catalog-dcr.ts "$GITHUB_WORKSPACE/catalog/servers"
-          https://catalog.nimblebrain.ai/oauth/probe-callback
-          https://catalog.nimblebrain.ai/oauth/probe-client.json
+          https://catalog.nimblebrain.ai/nimblebrain/sign-in-check/callback
+          https://catalog.nimblebrain.ai/nimblebrain/sign-in-check/client.json
         working-directory: runtime
 
   alert:

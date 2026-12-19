@@ -135,7 +135,7 @@ To list a server, or to decide whether one belongs here: `docs/publishing.md`.
 | `src/nimblebrain_catalog/plugins.py` | Pure: plugins + servers + skills → each plugin's zip, both install indexes, and the AI Catalog |
 | `src/nimblebrain_catalog/cli.py` | `catalog build` (fetch upstream, write `dist/`) and `catalog publish` (upload to S3) |
 | `.github/workflows/deploy.yml` | Builds and publishes on push to `main`, hourly, and on `repository_dispatch` |
-| `.github/workflows/dcr-check.yml` | Runs the runtime's DCR probe on every `auth: dcr` entry in `servers/` with the check's own redirect URI and client metadata document, which the site serves under `oauth/`, weekly and on changes to `servers/`, since a vendor can start rejecting that redirect at any time |
+| `.github/workflows/dcr-check.yml` | Runs the runtime's DCR probe on every `auth: dcr` entry in `servers/` with the check's own redirect URI and client metadata document, which the site serves under `nimblebrain/sign-in-check/`, weekly and on changes to `servers/`, since a vendor can start rejecting that redirect at any time |
 
 ## Hosting rules
 
@@ -163,11 +163,16 @@ To list a server, or to decide whether one belongs here: `docs/publishing.md`.
   when upstream is down or a member is missing. `publish` deletes keys under `v0.1/`
   and `plugins/` the build no longer produces, except a zip under its digest.
 - **The sign-in check has its own OAuth identity, served here.**
-  `oauth/probe-client.json` is a Client ID Metadata Document whose one redirect URI is
-  `oauth/probe-callback`, a page that reads nothing. A vendor judges a sign-in against
+  `nimblebrain/sign-in-check/client.json` is a Client ID Metadata Document whose one redirect URI is
+  `nimblebrain/sign-in-check/callback`, a page that reads nothing. A vendor judges a sign-in against
   a real redirect URI and fetches a real document, and a tenant signs in from its own
   host, so the check uses the catalog's and no deployment's. The check stops at the
   vendor's sign-in page, so the callback never receives a code.
+- **A site file goes at a key the deploy role may write**: `index.html`, `robots.txt`,
+  `marketplace.json`, or under `errors/`, `nimblebrain/` or `.well-known/`. The role
+  is put-only on those and refuses any other key, and `publish` uploads the API
+  objects first, so a file elsewhere leaves a deploy half done. A new top-level path
+  needs the role's policy changed first.
 - **Every site file's content type comes from its key**: the page, the 404 body, the
   sign-in check's callback page, and
   the AI Catalog (`application/ai-catalog+json`) by name, `.json` as

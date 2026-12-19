@@ -25,8 +25,8 @@ CONNECTOR_META_KEY = "ai.nimblebrain/connector"
 INDEX_KEY = "index.html"
 NOT_FOUND_KEY = "errors/404.json"
 ROBOTS_KEY = "robots.txt"
-PROBE_CLIENT_KEY = "oauth/probe-client.json"
-PROBE_CALLBACK_KEY = "oauth/probe-callback"
+PROBE_CLIENT_KEY = "nimblebrain/sign-in-check/client.json"
+PROBE_CALLBACK_KEY = "nimblebrain/sign-in-check/callback"
 
 # Content type of each site file, by key. API objects are all application/json.
 SITE_CONTENT_TYPES = {
@@ -43,6 +43,7 @@ SITE_CONTENT_TYPES = {
 # document's `client_id` is its own URL, as the OAuth draft requires. The check stops
 # at the vendor's sign-in page, so nothing is ever sent to the callback; its page is
 # for a person who follows a check's link by hand.
+# Both keys sit under nimblebrain/, a prefix the deploy role may write.
 PROBE_CLIENT = {
     "client_id": f"{SITE_URL}/{PROBE_CLIENT_KEY}",
     "client_name": "NimbleBrain catalog sign-in check",
