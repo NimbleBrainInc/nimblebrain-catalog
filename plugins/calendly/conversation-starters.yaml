@@ -1,0 +1,10 @@
+# Conversation starters for the calendly plugin: what a host offers a person who has it
+# and does not know what to ask. A title is what they read; the text is sent.
+- title: What's on my calendar?
+  text: List my Calendly meetings for the next seven days, with who booked each one and which event type it is.
+- title: Find open times
+  text: Show the open times for one of my Calendly event types this week. Ask me which event type first.
+- title: Send a booking link
+  text: Create a single-use Calendly scheduling link for one of my event types. Ask me which one, then create it once I approve.
+- title: Cancel a meeting
+  text: Help me cancel a Calendly meeting. Show my upcoming meetings, ask me which one and why, then cancel it once I approve.

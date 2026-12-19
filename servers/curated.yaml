@@ -1153,6 +1153,22 @@ servers:
         category: "Sales & support"
         tags: [booking, calendar]
 
+  - name: com.calendly/mcp
+    title: "Calendly"
+    description: "Event types, availability, scheduled meetings, invitees, and scheduling links"
+    version: "1.0.0"
+    icons:
+      - src: https://static.nimblebrain.ai/logos/calendly/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://mcp.calendly.com
+    _meta:
+      ai.nimblebrain/connector:
+        auth: dcr
+        category: "Communication & meetings"
+        tags: [booking, calendar]
+
   - name: com.avalara/avatax
     title: "Avalara AvaTax"
     description: "Sales tax calculation, transactions, nexus, and compliance"
