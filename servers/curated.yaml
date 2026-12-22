@@ -1,7 +1,9 @@
-# Curated connectors NimbleBrain offers: remote servers that authorize by DCR or by
-# a static OAuth app. Each entry is the upstream MCP registry's `ServerDetail`, with
+# Curated connectors NimbleBrain offers: remote servers that authorize by DCR, by a
+# static OAuth app, or through a NimbleBrain auth provider (`auth: provider`, such as a
+# workspace API key). Each entry is the upstream MCP registry's `ServerDetail`, with
 # NimbleBrain's fields under `_meta["ai.nimblebrain/connector"]`. Secrets stay out:
 # an `auth: static` entry names its credential with `oauthClientSetup.clientSecretKey`,
+# and a `credential`-provider entry names it in `providerAuth` and `secretHeaders`,
 # which a workspace admin sets.
 
 servers:
@@ -1256,3 +1258,36 @@ servers:
         requiredScopes: [read, offline_access]
         category: "Projects & tasks"
         tags: [ats, recruiting, hiring, hr]
+
+  - name: io.cornersight/mcp
+    title: "Cornersight"
+    description: "LinkedIn engagement signals, ICP-matched leads, and profile enrichment"
+    version: "1.0.0"
+    websiteUrl: https://www.cornersight.io/integrations/mcp
+    icons:
+      - src: https://static.nimblebrain.ai/logos/cornersight/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://mcp.cornersight.io/mcp
+    _meta:
+      ai.nimblebrain/connector:
+        # Cornersight's MCP server authenticates with a team API key only (no OAuth/DCR).
+        # The built-in `credential` provider resolves `cornersight.api_key` from the
+        # installing workspace's credential store; `secretHeaders` mirrors the same key
+        # and header so Browse collects it at install and exposes Replace credentials.
+        auth: provider
+        providerAuth:
+          provider: credential
+          config:
+            key: cornersight.api_key
+            header: X-API-Key
+        secretHeaders:
+          X-API-Key:
+            ref: credential
+            key: cornersight.api_key
+            label: API key
+            help: Team API key (starts with cs_) from Cornersight → Settings → API key
+        docsUrl: https://app.cornersight.io/docs/mcp
+        category: "Sales & support"
+        tags: [outbound, prospecting, influencers]

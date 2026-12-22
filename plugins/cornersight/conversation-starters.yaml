@@ -1,0 +1,10 @@
+# Conversation starters for the cornersight plugin: what a host offers a person who has it
+# and does not know what to ask. A title is what they read; the text is sent.
+- title: Check my tracked sources
+  text: List my tracked Cornersight sources and show how many credits I've used this billing period.
+- title: Review ICP-matched leads
+  text: Show the recent ICP-matched leads from my Cornersight sources. Ask me which source to inspect if I have more than one.
+- title: Track a LinkedIn profile or company
+  text: Help me track a LinkedIn profile or company page in Cornersight. Ask me for the exact LinkedIn URL, whether I want engager leads or posts-only tracking, and confirm any credit spend before creating the source.
+- title: Discover topic influencers
+  text: Help me find LinkedIn influencers posting about a topic using Cornersight. Ask me for the topic and filters, show the estimated credit cost first, and wait for my approval before running it.

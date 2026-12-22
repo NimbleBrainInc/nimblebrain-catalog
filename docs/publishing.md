@@ -17,7 +17,8 @@ toolkits).
   edited to match the product's `server.json`.
 - **A third-party server** is mirrored the same way when its vendor publishes it upstream
   under the name NimbleBrain installs it by. Otherwise it is authored in
-  `servers/curated.yaml` (DCR or static OAuth) or `servers/composio.yaml` (brokered), as
+  `servers/curated.yaml` (DCR, static OAuth, or `auth: provider` workspace credentials) or
+  `servers/composio.yaml` (brokered), as
   a `ServerDetail` with NimbleBrain's fields under `_meta["ai.nimblebrain/connector"]`.
   It must be remote: the runtime connects to servers and never runs one. Those fields
   include one `category`, the display text of a category listed in `categories.yaml`

@@ -47,6 +47,8 @@
   server: com.cloudflare/mcp
 - name: cloudinary
   server: com.cloudinary/asset-management-mcp
+- name: cornersight
+  server: io.cornersight/mcp
 - name: craft
   server: do.craft.mcp/server
 - name: descript
