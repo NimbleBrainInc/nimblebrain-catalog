@@ -11,6 +11,7 @@ import pytest
 import yaml
 
 from nimblebrain_catalog.build import BuildError
+from nimblebrain_catalog.cli import read_authored
 from nimblebrain_catalog.plugins import (
     AI_CATALOG_KEY,
     MARKETPLACE_KEY,
@@ -19,6 +20,7 @@ from nimblebrain_catalog.plugins import (
     ZERO_SETUP_CONNECTORS_KEY,
     Plugin,
     claude_mcp_config,
+    connector,
     distribution,
     icon_url,
     manifest,
@@ -285,11 +287,28 @@ STATIC: dict[str, Any] = {
         "ai.nimblebrain/host": {"placements": [{"slot": "sidebar"}]},
     },
 }
+PROVIDER: dict[str, Any] = {
+    **DIRECT,
+    "name": "com.vendor/provider",
+    "_meta": {
+        "ai.nimblebrain/connector": {
+            "auth": "provider",
+            "providerAuth": {
+                "provider": "credential",
+                "config": {"key": "vendor.api_key", "header": "X-API-Key"},
+            },
+            "secretHeaders": {
+                "X-API-Key": {"ref": "credential", "key": "vendor.api_key", "label": "API key"}
+            },
+            "category": "Docs & files",
+        }
+    },
+}
 
 
 @pytest.mark.parametrize(
     ("plugin", "server"),
-    [("vendor", DIRECT), ("brokered", BROKERED), ("static", STATIC)],
+    [("vendor", DIRECT), ("brokered", BROKERED), ("static", STATIC), ("provider", PROVIDER)],
 )
 def test_each_zip_carries_a_file_per_named_server_equal_to_its_detail(
     tmp_path: Path, plugin: str, server: dict[str, Any]
@@ -335,6 +354,7 @@ def test_distribution_rejects_an_unlisted_plugin_folder(tmp_path: Path) -> None:
         (DIRECT, True),
         (BROKERED, False),
         ({**DIRECT, "_meta": {"ai.nimblebrain/connector": {"auth": "static"}}}, False),
+        (PROVIDER, False),
         ({k: v for k, v in DIRECT.items() if k != "_meta"}, True),
         ({**DIRECT, "remotes": []}, False),
     ],
@@ -363,6 +383,7 @@ ICON = "https://static.nimblebrain.ai/logos/vendor/light.svg"
     [
         (DIRECT, "dcr"),
         (STATIC, "static"),
+        (PROVIDER, "provider"),
         (BROKERED, "composio"),
         (MIRRORED, "none"),
     ],
@@ -417,3 +438,33 @@ def test_icon_url_prefers_an_icon_not_meant_for_a_dark_theme(
     icons: list[dict[str, Any]], expected: str | None
 ) -> None:
     assert icon_url({**DIRECT, "icons": icons}) == expected
+
+
+def test_repo_credential_provider_entries_match_secret_headers_and_stay_nimblebrain_only() -> None:
+    """Checked-in auth: provider servers stay NimbleBrain-only and match secretHeaders."""
+    root = Path(__file__).resolve().parent.parent
+    provider_servers = [
+        entry["server"]
+        for entry in read_authored(root / "servers")
+        if connector(entry["server"]).get("auth") == "provider"
+    ]
+    assert provider_servers, "expected at least one checked-in auth: provider server"
+    credential_servers = 0
+    for server in provider_servers:
+        assert portable(server) is False
+        meta = connector(server)
+        provider_auth = meta.get("providerAuth") or {}
+        if provider_auth.get("provider") != "credential":
+            continue
+        credential_servers += 1
+        config = provider_auth.get("config") or {}
+        header = config.get("header")
+        key = config.get("key")
+        assert isinstance(header, str) and header
+        assert isinstance(key, str) and key
+        secret_headers = meta.get("secretHeaders") or {}
+        assert header in secret_headers
+        secret = secret_headers[header]
+        assert secret.get("ref") == "credential"
+        assert secret.get("key") == key
+    assert credential_servers > 0

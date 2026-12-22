@@ -41,7 +41,9 @@ A plugin is portable when every server it names is reached by URL and signs in
 by dynamic client registration, or is mirrored from upstream with no NimbleBrain
 auth stated. A Composio connector's remote is a placeholder only NimbleBrain
 replaces, so its plugin has no MCP config; a server with `auth: static` needs an
-operator's own OAuth app. Both make a plugin NimbleBrain-only.
+operator's own OAuth app; a server with `auth: provider` resolves a workspace
+credential (such as an API key) through a NimbleBrain auth provider. All three
+make a plugin NimbleBrain-only.
 """
 
 from __future__ import annotations

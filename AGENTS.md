@@ -84,10 +84,11 @@ dist/ ──(catalog publish)──► S3 ──► CloudFront ──► catalog
   any host, lists a plugin when every server it names is reached by URL and signs in
   by DCR, or is mirrored with no NimbleBrain auth stated. `nimblebrain/marketplace.json`,
   for the NimbleBrain runtime, lists every plugin. A Composio connector (only
-  NimbleBrain can reach it) or an `auth: static` server (it needs an operator's OAuth
-  app) is NimbleBrain-only, and the AI Catalog marks it with
-  `extensions["ai.nimblebrain"].nimblebrainOnly`. The build derives this from each
-  server's auth, so no one keeps a list.
+  NimbleBrain can reach it), an `auth: static` server (it needs an operator's OAuth
+  app), or an `auth: provider` server (it resolves a workspace credential such as an
+  API key through a NimbleBrain provider) is NimbleBrain-only, and the AI Catalog marks
+  it with `extensions["ai.nimblebrain"].nimblebrainOnly`. The build derives this from
+  each server's auth, so no one keeps a list.
 - **A fresh install starts with the portable servers.** The build writes them as a
   runtime catalog file, `nimblebrain/connectors.yaml` (`{servers: [...]}`), which the
   runtime image takes at build as its in-image catalog. Every entry installs with
@@ -125,7 +126,7 @@ To list a server, or to decide whether one belongs here: `docs/publishing.md`.
 |---|---|
 | `members.yaml` | Servers mirrored from the official registry |
 | `categories.yaml` | The connector categories the catalog's entries may use, the names held for the next splits, and the tags no entry may use |
-| `servers/*.yaml` | Servers the catalog authors: `curated.yaml` (DCR and static OAuth), `composio.yaml` (brokered by Composio) |
+| `servers/*.yaml` | Servers the catalog authors: `curated.yaml` (DCR, static OAuth, and `auth: provider` workspace credentials), `composio.yaml` (brokered by Composio) |
 | `plugins.yaml` | The plugins: each one's name and the catalog server it installs |
 | `plugins/<name>/skills/` | Each plugin's hand-written skills |
 | `plugins/<name>/conversation-starters.yaml` | Each plugin's hand-written conversation starters |
@@ -197,7 +198,7 @@ needs to show and gate the plugin, under `extensions["ai.nimblebrain"]`:
 - `category`, the server's category display text (omitted when it has none).
 - `servers`, `{<key>: {name, auth}}`, the same keys and registry names as the
   manifest's `extensions["ai.nimblebrain"].servers`. `auth` is the server's
-  `ai.nimblebrain/connector` `auth` (`dcr`, `static`, or a broker such as `composio`),
+  `ai.nimblebrain/connector` `auth` (`dcr`, `static`, `provider`, or a broker such as `composio`),
   or `none` for a mirrored server that states none.
 - `nimblebrainOnly: true` on a plugin only NimbleBrain can run, derived from the same
   auth.

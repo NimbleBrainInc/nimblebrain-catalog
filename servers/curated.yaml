@@ -1,7 +1,9 @@
-# Curated connectors NimbleBrain offers: remote servers that authorize by DCR or by
-# a static OAuth app. Each entry is the upstream MCP registry's `ServerDetail`, with
+# Curated connectors NimbleBrain offers: remote servers that authorize by DCR, by a
+# static OAuth app, or through a NimbleBrain auth provider (`auth: provider`, such as a
+# workspace API key). Each entry is the upstream MCP registry's `ServerDetail`, with
 # NimbleBrain's fields under `_meta["ai.nimblebrain/connector"]`. Secrets stay out:
 # an `auth: static` entry names its credential with `oauthClientSetup.clientSecretKey`,
+# and a `credential`-provider entry names it in `providerAuth` and `secretHeaders`,
 # which a workspace admin sets.
 
 servers:
@@ -1288,4 +1290,4 @@ servers:
             help: Team API key (starts with cs_) from Cornersight → Settings → API key
         docsUrl: https://app.cornersight.io/docs/mcp
         category: "Sales & support"
-        tags: [outbound, prospecting, influencers, signals]
+        tags: [outbound, prospecting, influencers]

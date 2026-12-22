@@ -29,8 +29,9 @@ leads matched against an ICP, and can push leads to connected outreach tools
   wants engager leads (people who liked/commented) or `mode: "posts_only"`
   (watching new posts without capturing leads), and set an explicit credit cap
   (`creditCap` / `creditCapPerSync`) when appropriate.
-- Always confirm with the user before pushing leads into HeyReach or PlusVibe
-  campaigns, since that triggers live outbound activity.
+- Always identify the destination and confirm with the user before pushing leads
+  to any connected destination (HeyReach, PlusVibe, or a webhook), since that
+  triggers live outbound activity or external exports.
 
 ## Async jobs and polling
 
