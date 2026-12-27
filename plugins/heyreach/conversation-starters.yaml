@@ -5,6 +5,6 @@
 - title: Catch up on replies
   text: List my recent HeyReach conversations and point out the ones waiting for an answer from me.
 - title: Find leads
-  text: Help me find leads in HeyReach. Ask me the titles, industry, company size, and location, show the matches, and tell me what saving them would cost before you save any.
+  text: Help me find leads in HeyReach. Ask me the titles, industry, company size, and location, show the matches, tell me what saving them would cost, and wait for my approval before saving any.
 - title: Add leads to a campaign
   text: Help me add leads to a HeyReach campaign. Ask me which leads and which campaign, tell me whether it is already sending, then add them once I approve.

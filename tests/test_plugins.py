@@ -372,6 +372,18 @@ def test_zero_setup_file_lists_only_portable_servers(tmp_path: Path) -> None:
     assert yaml.safe_load(body) == {"servers": [DIRECT]}
 
 
+def test_a_server_that_needs_a_client_metadata_document_is_portable_but_not_zero_setup(
+    tmp_path: Path,
+) -> None:
+    meta = {**connector(DIRECT), "requiresClientMetadataDocument": True}
+    server: dict[str, Any] = {**DIRECT, "_meta": {"ai.nimblebrain/connector": meta}}
+    out = distribution([Plugin("vendor", server["name"])], {server["name"]: server}, tmp_path)
+    assert yaml.safe_load(out[ZERO_SETUP_CONNECTORS_KEY]) == {"servers": []}
+    assert [p["name"] for p in json.loads(out[MARKETPLACE_KEY])["plugins"]] == ["vendor"]
+    (entry,) = json.loads(out[AI_CATALOG_KEY])["entries"]
+    assert "nimblebrainOnly" not in entry["extensions"]["ai.nimblebrain"]
+
+
 MIRRORED: dict[str, Any] = {k: v for k, v in DIRECT.items() if k != "_meta"} | {
     "name": "com.vendor/mirrored"
 }

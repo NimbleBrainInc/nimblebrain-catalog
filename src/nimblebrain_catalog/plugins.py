@@ -35,7 +35,9 @@ it is generated here, never stored:
   its category, and each server it names with that server's auth.
 - `nimblebrain/connectors.yaml`, the portable servers as a runtime catalog file
   (`{servers: [ServerDetail, ...]}`), which the runtime image ships as the catalog a
-  fresh install starts with: every entry installs with nothing to configure.
+  fresh install starts with: every entry installs with nothing to configure. It leaves
+  out a server whose connector `_meta` states `requiresClientMetadataDocument`, since a
+  fresh install has no public https origin to serve that document from.
 
 A plugin is portable when every server it names is reached by URL and signs in
 by dynamic client registration, or is mirrored from upstream with no NimbleBrain
@@ -432,7 +434,12 @@ def distribution(
         " each with the skill for using it.",
         portable_entries,
     )
-    zero_setup = [servers[p.server] for p in plugins if portable(servers[p.server])]
+    zero_setup = [
+        servers[p.server]
+        for p in plugins
+        if portable(servers[p.server])
+        and not connector(servers[p.server]).get("requiresClientMetadataDocument")
+    ]
     out[ZERO_SETUP_CONNECTORS_KEY] = (
         ZERO_SETUP_HEADER
         + yaml.safe_dump(

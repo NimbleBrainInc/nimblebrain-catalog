@@ -1308,8 +1308,9 @@ servers:
         # HeyReach's registry record states only its X-MCP-KEY header, so the entry is
         # authored here to sign in by OAuth. HeyReach has no registration endpoint: it
         # takes a client metadata document, which an instance offers only from a public
-        # https origin.
+        # https origin, so a fresh install does not start with it.
         auth: dcr
+        requiresClientMetadataDocument: true
         docsUrl: https://docs.heyreach.io/mcp/mcp-connector
         category: "Sales & support"
         tags: [outbound, prospecting, sequences]
