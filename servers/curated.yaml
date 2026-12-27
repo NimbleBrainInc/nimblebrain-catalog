@@ -1291,3 +1291,37 @@ servers:
         docsUrl: https://app.cornersight.io/docs/mcp
         category: "Sales & support"
         tags: [outbound, prospecting, influencers]
+
+  - name: io.heyreach/mcp
+    title: "HeyReach"
+    description: "LinkedIn outreach campaigns, leads, lists, inbox conversations, and stats"
+    version: "1.2.0"
+    websiteUrl: https://www.heyreach.io
+    icons:
+      - src: https://static.nimblebrain.ai/logos/heyreach/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://mcp.heyreach.io/mcp
+    _meta:
+      ai.nimblebrain/connector:
+        # HeyReach's OAuth sign-in admits only the clients it has approved, and refuses
+        # NimbleBrain's at the consent page, so the entry uses the workspace's MCP key.
+        # The registry record states that header but not how NimbleBrain collects it.
+        # `secretHeaders` mirrors the provider's key and header so Browse collects the
+        # key at install and exposes Replace credentials.
+        auth: provider
+        providerAuth:
+          provider: credential
+          config:
+            key: heyreach.mcp_key
+            header: X-MCP-KEY
+        secretHeaders:
+          X-MCP-KEY:
+            ref: credential
+            key: heyreach.mcp_key
+            label: MCP key
+            help: MCP key from HeyReach → Integrations → MCP. It covers the one HeyReach workspace it was generated in.
+        docsUrl: https://docs.heyreach.io/mcp/mcp-connector
+        category: "Sales & support"
+        tags: [outbound, prospecting, sequences]

@@ -95,6 +95,8 @@
   server: com.getguru/mcp-server
 - name: heygen
   server: com.heygen/hyperframes
+- name: heyreach
+  server: io.heyreach/mcp
 - name: honeycomb
   server: io.honeycomb/mcp
 - name: hubspot
