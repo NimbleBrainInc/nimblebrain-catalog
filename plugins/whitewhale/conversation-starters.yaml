@@ -1,0 +1,10 @@
+# Conversation starters for the whitewhale plugin: what a host offers a person who has it
+# and does not know what to ask. A title is what they read; the text is sent.
+- title: Who to reach out to today
+  text: Show my highest-scoring active WhiteWhale accounts, with the signals behind each one and why now is a good time to reach out.
+- title: Review my signals
+  text: List the WhiteWhale signals I'm tracking and tell me which ones look too narrow, too broad, or redundant. Don't change anything.
+- title: Add accounts
+  text: Help me add accounts to WhiteWhale. Ask me for the company domains and whether to add them as suggestions or track them right away, show my remaining credits and what this would use, then add them once I approve.
+- title: Find new accounts
+  text: Help me set up a WhiteWhale search for new target accounts. Ask me about industry, company size, location, and which signals matter, then create it once I approve the settings.

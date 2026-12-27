@@ -1325,3 +1325,21 @@ servers:
         docsUrl: https://docs.heyreach.io/mcp/mcp-connector
         category: "Sales & support"
         tags: [outbound, prospecting, sequences]
+
+  - name: com.getwhitewhale/mcp
+    title: "WhiteWhale"
+    description: "Buying signals, scored accounts, contacts, and searches for new target accounts"
+    version: "1.0.0"
+    websiteUrl: https://www.getwhitewhale.com
+    icons:
+      - src: https://static.nimblebrain.ai/logos/whitewhale/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://app.getwhitewhale.com/mcp
+    _meta:
+      ai.nimblebrain/connector:
+        auth: dcr
+        docsUrl: https://docs.getwhitewhale.com/mcp-claude-chat-gpt-etc
+        category: "Sales & support"
+        tags: [intent, prospecting, outbound]

@@ -181,6 +181,8 @@
   server: com.whatsapp/messaging
 - name: whimsical
   server: com.whimsical/mcp
+- name: whitewhale
+  server: com.getwhitewhale/mcp
 - name: wix
   server: com.wix/mcp
 - name: zapier
