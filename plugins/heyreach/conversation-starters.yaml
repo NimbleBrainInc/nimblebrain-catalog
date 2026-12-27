@@ -1,0 +1,10 @@
+# Conversation starters for the heyreach plugin: what a host offers a person who has it
+# and does not know what to ask. A title is what they read; the text is sent.
+- title: Review campaign results
+  text: Show how my HeyReach campaigns did over the last 30 days, with connection acceptance and reply rates for each.
+- title: Catch up on replies
+  text: List my recent HeyReach conversations and point out the ones waiting for an answer from me.
+- title: Find leads
+  text: Help me find leads in HeyReach. Ask me the titles, industry, company size, and location, show the matches, and tell me what saving them would cost before you save any.
+- title: Add leads to a campaign
+  text: Help me add leads to a HeyReach campaign. Ask me which leads and which campaign, tell me whether it is already sending, then add them once I approve.

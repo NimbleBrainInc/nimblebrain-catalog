@@ -1291,3 +1291,25 @@ servers:
         docsUrl: https://app.cornersight.io/docs/mcp
         category: "Sales & support"
         tags: [outbound, prospecting, influencers]
+
+  - name: io.heyreach/mcp
+    title: "HeyReach"
+    description: "LinkedIn outreach campaigns, leads, lists, inbox conversations, and stats"
+    version: "1.2.0"
+    websiteUrl: https://www.heyreach.io
+    icons:
+      - src: https://static.nimblebrain.ai/logos/heyreach/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://mcp.heyreach.io/mcp
+    _meta:
+      ai.nimblebrain/connector:
+        # HeyReach's registry record states only its X-MCP-KEY header, so the entry is
+        # authored here to sign in by OAuth. HeyReach has no registration endpoint: it
+        # takes a client metadata document, which an instance offers only from a public
+        # https origin.
+        auth: dcr
+        docsUrl: https://docs.heyreach.io/mcp/mcp-connector
+        category: "Sales & support"
+        tags: [outbound, prospecting, sequences]
