@@ -92,12 +92,7 @@ dist/ ──(catalog publish)──► S3 ──► CloudFront ──► catalog
 - **A fresh install starts with the portable servers.** The build writes them as a
   runtime catalog file, `nimblebrain/connectors.yaml` (`{servers: [...]}`), which the
   runtime image takes at build as its in-image catalog. Every entry installs with
-  nothing to configure: the `portable()` servers, less any whose
-  `ai.nimblebrain/connector` states `requiresClientMetadataDocument: true`. Set that on
-  an `auth: dcr` server that has no registration endpoint and takes only a client
-  metadata document: an instance serves its document from a public https origin, which
-  a fresh install lacks. Such a server stays in `marketplace.json`, since a host such
-  as Claude Code brings its own document.
+  nothing to configure, by the same `portable()` rule as `marketplace.json`.
 - **The zip is the install source, and its URL is pinned content.** This repo is
   private, so no host can clone it. Each zip is served at `plugins/<name>/<sha256>.zip`,
   a key that never changes, and the indexes and the AI Catalog name it there with its

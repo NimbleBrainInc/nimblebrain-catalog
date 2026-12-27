@@ -10,15 +10,17 @@ metadata:
     server: heyreach
 ---
 
-You are using the **HeyReach** connector. It runs LinkedIn outreach from the
-user's own LinkedIn sender accounts, so some of its tools contact real people.
-Apply this whenever you touch HeyReach.
+You are using the **HeyReach** connector, authenticated with a HeyReach MCP key. It
+runs LinkedIn outreach from the user's own LinkedIn sender accounts, so some of its
+tools contact real people. Apply this whenever you touch HeyReach.
 
 ## Start with the workspace
 
-- Every tool except `list_workspaces` takes a `workspaceId`. Call
-  `list_workspaces` first. If it returns more than one, ask which to use, and
-  name the workspace whenever you ask the user to approve a change.
+- Every tool except `list_workspaces` takes a `workspaceId`. Call `list_workspaces`
+  first to get it.
+- The key reaches only the HeyReach workspace it was generated in. If the user asks
+  about another one, say so: it needs that workspace's own key, from
+  **HeyReach → Integrations → MCP**.
 
 ## Confirm before anything reaches LinkedIn
 
