@@ -127,8 +127,6 @@
   server: com.monday/monday.com
 - name: neon
   server: com.neon/mcp
-- name: newrelic
-  server: com.newrelic/mcp-server
 - name: notion
   server: com.notion/mcp
 - name: outlook
