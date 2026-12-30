@@ -899,21 +899,14 @@ servers:
         category: "Developer tools"
         tags: [testing]
 
-  - name: com.newrelic/mcp-server
-    title: "New Relic"
-    description: "Metrics, logs, traces, and alerts from New Relic (paid plan, admin-enabled)"
-    version: "0.1.0"
-    icons:
-      - src: https://static.nimblebrain.ai/logos/newrelic/light.svg
-        sizes: ["any"]
-    remotes:
-      - type: streamable-http
-        url: https://mcp.newrelic.com/mcp
-    _meta:
-      ai.nimblebrain/connector:
-        auth: dcr
-        category: "Developer tools"
-        tags: [observability, apm, monitoring]
+  # com.newrelic/mcp-server: dropped pending vendor support for hosted
+  # redirect URIs. New Relic's /register answers 201 and echoes any
+  # redirect URI, but hands every caller one shared client whose
+  # /authorize accepts only loopback redirects (http://localhost,
+  # http://127.0.0.1). An https callback is sent to New Relic's own
+  # error page ("The 'redirect_uri' parameter does not match any of the
+  # OAuth 2.0 Client's pre-registered redirect urls"). Re-add once
+  # /authorize accepts a hosted redirect URI.
 
   - name: io.github.grafana/mcp-grafana
     title: "Grafana Cloud"
