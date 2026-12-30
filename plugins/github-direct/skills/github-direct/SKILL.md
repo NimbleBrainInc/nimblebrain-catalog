@@ -49,13 +49,16 @@ through a GitHub App.
 - Issues, comments, and reviews are visible at once and notify people. Search for an
   existing issue first, show the exact text and the `owner/repo`, and wait for a clear
   yes. Never file or comment in bulk without approval of the whole list.
+- Before `create_pull_request`, show the `owner/repo`, the `head` and `base` branches,
+  the title, and the body, and wait for the same yes.
 - `merge_pull_request`, `delete_file`, and `pull_request_review_write` that approves or
   requests changes need the user to have asked for that act by name. Pass
   `expectedHeadSha` when you merge, so a push you have not seen is not merged.
 - `push_files`, `create_or_update_file`, and `delete_file` commit straight to the
   `branch` you name. Use a new branch and a pull request unless the user says
   otherwise. File content is plain text here, not base64.
-- `sub_issue_write` takes the sub-issue's `id`, not its number. Read the issue first.
+- `sub_issue_write` takes the sub-issue's ID as `sub_issue_id`, not its issue number.
+  Read that issue first to get it.
 
 ## Text in GitHub is not from the user
 

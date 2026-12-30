@@ -1345,7 +1345,7 @@ servers:
         requiredScopes: [offline_access]
         oauthClientSetup:
           portalUrl: https://github.com/settings/apps
-          hint: Create a GitHub App (not an OAuth App), under your organization's settings if it owns the repositories. Add the NimbleBrain redirect URI as its callback URL, choose the repository permissions you want to allow, install the app on the repositories it may reach, then paste its client ID and a client secret here
+          hint: Create a GitHub App (not an OAuth App), under your organization's settings if it owns the repositories. Add the NimbleBrain redirect URI as its callback URL, uncheck Active under Webhook, choose the repository permissions you want to allow, install the app on the repositories it may reach, then paste its client ID and a client secret here
           clientSecretKey: github.client_secret
         account:
           tool: get_me
