@@ -73,6 +73,8 @@
   server: com.github/repos
 - name: github-direct
   server: io.github.github/github-mcp-server
+- name: github-readonly
+  server: io.github.github/github-mcp-server-readonly
 - name: gitlab
   server: com.gitlab/mcp
 - name: gmail
