@@ -1,4 +1,4 @@
-# Conversation starters for the github-readonly plugin: what a host offers a person who has it
+# Conversation starters for the github-direct plugin: what a host offers a person who has it
 # and does not know what to ask. A title is what they read; the text is sent.
 - title: What is waiting for an answer?
   text: List the open GitHub issues nobody has replied to, oldest first. Ask me which repository to look at.
@@ -6,3 +6,5 @@
   text: Summarize the pull requests merged in the last 7 days, grouped by area. Ask me which repository to look at.
 - title: Where does this issue stand?
   text: Tell me where a GitHub issue stands, with its sub-issues and the pull requests that close it. Ask me for the issue.
+- title: File an issue
+  text: Help me file a GitHub issue. Ask me which repository and what is wrong, check for an existing issue that covers it, then show me the draft and wait for my approval before you create it.
