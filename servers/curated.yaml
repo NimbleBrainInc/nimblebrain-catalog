@@ -1354,6 +1354,36 @@ servers:
         category: "Developer tools"
         tags: [repositories, bugs]
 
+  # The same server at its read-only address, which leaves out every tool that writes.
+  # Its own entry because a connector is identified by its URL, and because its sign-in
+  # should be a second GitHub App with read-only permissions: the address limits the
+  # tools, and only the app's permissions limit the token.
+  - name: io.github.github/github-mcp-server-readonly
+    title: "GitHub (read-only)"
+    description: "Issues, pull requests, code, and releases from GitHub's own MCP server, with no tools that write"
+    version: "2.4.2"
+    websiteUrl: https://github.com/github/github-mcp-server
+    icons:
+      - src: https://static.nimblebrain.ai/logos/github/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://api.githubcopilot.com/mcp/readonly
+    _meta:
+      ai.nimblebrain/connector:
+        auth: static
+        requiredScopes: [offline_access]
+        oauthClientSetup:
+          portalUrl: https://github.com/settings/apps
+          hint: Create a GitHub App (not an OAuth App), under your organization's settings if it owns the repositories. Add the NimbleBrain redirect URI as its callback URL, uncheck Active under Webhook, give it read-only repository permissions, install the app on the repositories it may reach, then paste its client ID and a client secret here
+          clientSecretKey: github_readonly.client_secret
+        account:
+          tool: get_me
+          field: login
+        docsUrl: https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md
+        category: "Developer tools"
+        tags: [repositories, bugs]
+
   - name: com.getwhitewhale/mcp
     title: "WhiteWhale"
     description: "Buying signals, scored accounts, contacts, and searches for new target accounts"
