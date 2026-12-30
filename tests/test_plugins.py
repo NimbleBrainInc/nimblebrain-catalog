@@ -458,7 +458,8 @@ def test_repo_credential_provider_entries_match_secret_headers_and_stay_nimblebr
             continue
         credential_servers += 1
         config = provider_auth.get("config") or {}
-        header = config.get("header")
+        # The runtime sends a key with no named header as `Authorization: Bearer <key>`.
+        header = config.get("header", "Authorization")
         key = config.get("key")
         assert isinstance(header, str) and header
         assert isinstance(key, str) and key

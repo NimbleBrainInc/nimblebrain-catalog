@@ -71,6 +71,8 @@
   server: io.fly/fly-mcp
 - name: github
   server: com.github/repos
+- name: github-readonly
+  server: io.github.github/github-mcp-server
 - name: gitlab
   server: com.gitlab/mcp
 - name: gmail

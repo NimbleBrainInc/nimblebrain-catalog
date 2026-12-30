@@ -1319,6 +1319,42 @@ servers:
         category: "Sales & support"
         tags: [outbound, prospecting, sequences]
 
+  - name: io.github.github/github-mcp-server
+    title: "GitHub (read-only)"
+    description: "Search and read issues, pull requests, commits, releases, and code"
+    version: "2.4.2"
+    websiteUrl: https://github.com/github/github-mcp-server
+    icons:
+      - src: https://static.nimblebrain.ai/logos/github/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        # GitHub's own hosted server. `/readonly` serves only the read tools of its
+        # default toolsets (context, repos, issues, pull_requests, users), so the entry
+        # cannot write whatever the token allows.
+        url: https://api.githubcopilot.com/mcp/readonly
+    _meta:
+      ai.nimblebrain/connector:
+        # GitHub's authorization server has no registration endpoint, so DCR cannot sign
+        # in; the entry uses a token the workspace holds. With no `header` named, the
+        # `credential` provider sends the key as `Authorization: Bearer <token>`.
+        # `secretHeaders` names the same key so Browse collects it at install and exposes
+        # Replace credentials.
+        auth: provider
+        providerAuth:
+          provider: credential
+          config:
+            key: github.readonly_token
+        secretHeaders:
+          Authorization:
+            ref: credential
+            key: github.readonly_token
+            label: Personal access token
+            help: Fine-grained token from GitHub → Settings → Developer settings → Personal access tokens. Choose the repositories it may read, and give it read-only access to Issues, Pull requests, and Contents. Everyone in this workspace reads GitHub through it.
+        docsUrl: https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md
+        category: "Developer tools"
+        tags: [repositories, bugs]
+
   - name: com.getwhitewhale/mcp
     title: "WhiteWhale"
     description: "Buying signals, scored accounts, contacts, and searches for new target accounts"
