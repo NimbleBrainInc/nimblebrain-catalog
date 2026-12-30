@@ -79,6 +79,15 @@ dist/ ──(catalog publish)──► S3 ──► CloudFront ──► catalog
   `notion@nimblebrain`). Claude Code requires the marketplace entry's name to equal the
   manifest's and prefixes each skill with it. Its global identifier is the AI Catalog's
   `urn:air:nimblebrain.ai:<name>:plugin`.
+- **The plain product name goes to the plugin most people should install** (`github`,
+  "GitHub"), which is the vendor's own server when it has one. A second plugin for the
+  same product adds what differs for the person using it, in the name and the title:
+  `github-readonly`, "GitHub (read-only)". Never name how it connects ("direct",
+  "Composio", "OAuth"): a buyer cannot act on that.
+- **A replacement keeps the plugin's name and changes its server.** An install is
+  recorded as `<name>@nimblebrain`, so the people who have it are offered an update that
+  swaps the connection, and they sign in again. Under a new name they are left on a
+  plugin marked no longer offered, with nothing pointing to its successor.
 - **Each install index lists only what its reader can run** (ADR-0068). A listing
   promises the reader that the plugin installs and signs in. `marketplace.json`, for
   any host, lists a plugin when every server it names is reached by URL and signs in

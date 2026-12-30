@@ -1,10 +1,10 @@
 # Conversation starters for the github plugin: what a host offers a person who has it
 # and does not know what to ask. A title is what they read; the text is sent.
-- title: What needs my review?
-  text: List the open GitHub pull requests that are waiting on my review, oldest first, with a one-line
-    summary of each.
-- title: Triage new issues
-  text: Show the issues opened in the last week on my most active repository, and suggest labels and
-    an owner for each.
+- title: What is waiting for an answer?
+  text: List the open GitHub issues nobody has replied to, oldest first. Ask me which repository to look at.
 - title: What shipped this week?
-  text: Summarize the pull requests merged this week on my most active repository, grouped by area.
+  text: Summarize the pull requests merged in the last 7 days, grouped by area. Ask me which repository to look at.
+- title: Where does this issue stand?
+  text: Tell me where a GitHub issue stands, with its sub-issues and the pull requests that close it. Ask me for the issue.
+- title: File an issue
+  text: Help me file a GitHub issue. Ask me which repository and what is wrong, check for an existing issue that covers it, then show me the draft and wait for my approval before you create it.

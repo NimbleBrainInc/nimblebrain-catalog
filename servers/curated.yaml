@@ -1327,7 +1327,7 @@ servers:
   # repository. The `/mcp/` address serves the default toolsets (context, repos, issues,
   # pull_requests, users), so project boards are not reachable here.
   - name: io.github.github/github-mcp-server
-    title: "GitHub (direct)"
+    title: "GitHub"
     description: "Issues, pull requests, code, and releases through GitHub's own MCP server"
     version: "2.4.2"
     websiteUrl: https://github.com/github/github-mcp-server
