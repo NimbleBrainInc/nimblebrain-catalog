@@ -1319,6 +1319,41 @@ servers:
         category: "Sales & support"
         tags: [outbound, prospecting, sequences]
 
+  # GitHub's own hosted server. Its authorization server has no registration endpoint,
+  # so each customer brings a GitHub App, or a tenant declares one under
+  # config.connectors.oauthClients. A GitHub App ignores scopes: a token does only what
+  # the app's permissions, the repositories it is installed on, and the person who signed
+  # in all allow. An OAuth App would need the read-write `repo` scope for any private
+  # repository. The `/mcp/` address serves the default toolsets (context, repos, issues,
+  # pull_requests, users), so project boards are not reachable here.
+  - name: io.github.github/github-mcp-server
+    title: "GitHub (direct)"
+    description: "Issues, pull requests, code, and releases through GitHub's own MCP server"
+    version: "2.4.2"
+    websiteUrl: https://github.com/github/github-mcp-server
+    icons:
+      - src: https://static.nimblebrain.ai/logos/github/light.svg
+        sizes: ["any"]
+    remotes:
+      - type: streamable-http
+        url: https://api.githubcopilot.com/mcp/
+    _meta:
+      ai.nimblebrain/connector:
+        auth: static
+        # The only scope GitHub's authorization server advertises. It issues the refresh
+        # token: access tokens last 8 hours.
+        requiredScopes: [offline_access]
+        oauthClientSetup:
+          portalUrl: https://github.com/settings/apps
+          hint: Create a GitHub App (not an OAuth App), under your organization's settings if it owns the repositories. Add the NimbleBrain redirect URI as its callback URL, uncheck Active under Webhook, choose the repository permissions you want to allow, install the app on the repositories it may reach, then paste its client ID and a client secret here
+          clientSecretKey: github.client_secret
+        account:
+          tool: get_me
+          field: login
+        docsUrl: https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md
+        category: "Developer tools"
+        tags: [repositories, bugs]
+
   - name: com.getwhitewhale/mcp
     title: "WhiteWhale"
     description: "Buying signals, scored accounts, contacts, and searches for new target accounts"
