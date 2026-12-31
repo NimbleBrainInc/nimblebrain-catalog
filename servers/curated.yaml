@@ -1325,7 +1325,10 @@ servers:
   # the app's permissions, the repositories it is installed on, and the person who signed
   # in all allow. An OAuth App would need the read-write `repo` scope for any private
   # repository. The `/mcp/` address serves the default toolsets (context, repos, issues,
-  # pull_requests, users), so project boards are not reachable here.
+  # pull_requests, users), so project boards are not reachable here. The `features` flag
+  # makes a write run when it is called. Without it, this server answers a host that
+  # renders MCP Apps with a form and writes only when a person submits it, so no
+  # scheduled task could file an issue.
   - name: io.github.github/github-mcp-server
     title: "GitHub"
     description: "Issues, pull requests, code, and releases through GitHub's own MCP server"
@@ -1336,7 +1339,7 @@ servers:
         sizes: ["any"]
     remotes:
       - type: streamable-http
-        url: https://api.githubcopilot.com/mcp/
+        url: https://api.githubcopilot.com/mcp/?features=mcp_apps_disable_form_deferral
     _meta:
       ai.nimblebrain/connector:
         auth: static
