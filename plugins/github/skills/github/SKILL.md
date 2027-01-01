@@ -55,6 +55,8 @@ through a GitHub App.
   yes. Never file or comment in bulk without approval of the whole list.
 - Before `create_pull_request`, show the `owner/repo`, the `head` and `base` branches,
   the title, and the body, and wait for the same yes.
+- Before `update_pull_request`, show the `owner/repo`, the pull request number, and each
+  change, and wait for the same yes.
 - `merge_pull_request`, `delete_file`, and `pull_request_review_write` that approves or
   requests changes need the user to have asked for that act by name. Pass
   `expectedHeadSha` when you merge, so a push you have not seen is not merged.
