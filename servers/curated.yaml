@@ -1002,7 +1002,7 @@ servers:
         sizes: ["any"]
     remotes:
       - type: streamable-http
-        url: https://search-mcp.parallel.ai/mcp
+        url: https://search.parallel.ai/mcp-oauth
     _meta:
       ai.nimblebrain/connector:
         auth: dcr
