@@ -46,11 +46,17 @@ through a GitHub App.
 
 ## Confirm before you write
 
+- A write happens as soon as you call the tool. Nothing asks the user again.
+- In a scheduled task nobody is there to say yes, so the task's own instructions are
+  the approval. Write only what they ask for, in the repository they name, and report
+  anything else instead of doing it.
 - Issues, comments, and reviews are visible at once and notify people. Search for an
   existing issue first, show the exact text and the `owner/repo`, and wait for a clear
   yes. Never file or comment in bulk without approval of the whole list.
 - Before `create_pull_request`, show the `owner/repo`, the `head` and `base` branches,
   the title, and the body, and wait for the same yes.
+- Before `update_pull_request`, show the `owner/repo`, the pull request number, and each
+  change, and wait for the same yes.
 - `merge_pull_request`, `delete_file`, and `pull_request_review_write` that approves or
   requests changes need the user to have asked for that act by name. Pass
   `expectedHeadSha` when you merge, so a push you have not seen is not merged.
